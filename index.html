@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Settlement Map</title>
+<style>
+body { background-color: #ffffff; color: #000000; font-family: sans-serif; margin: 0; padding: 40px; }
+.container { max-width: 1536px; margin: 0 auto; }
+.map-canvas { position: relative; width: 1536px; height: 936px; background-image: url('map_background.png'); background-size: contain; background-repeat: no-repeat; border: 1px solid #000000; image-rendering: pixelated; }
+.settlement { position: absolute; width: 6px; height: 6px; background-color: #000000; border-radius: 50%; transform: translate(-3px, 3px); cursor: pointer; }
+.settlement:hover { background-color: #ff0000; box-shadow: 0 0 8px #ff0000; z-index: 10; }
+.tooltip { visibility: hidden; background-color: #000000; color: #ffffff; padding: 4px 8px; border-radius: 4px; position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; }
+.settlement:hover .tooltip { visibility: visible; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="map-canvas">
+        <div class="settlement" style="left: 4px; bottom: 932px;">
+            <span class="tooltip">Country_Laws<br>X: 1, Y: 233</span>
+        </div>
+        <div class="settlement" style="left: 20px; bottom: 932px;">
+            <span class="tooltip">Button_One_Settlement<br>X: 5, Y: 233</span>
+        </div>
+        <div class="settlement" style="left: 36px; bottom: 932px;">
+            <span class="tooltip">Button_Two_Settlement<br>X: 9, Y: 233</span>
+        </div>
+        <div class="settlement" style="left: 52px; bottom: 932px;">
+            <span class="tooltip">Button_Three_Settlement<br>X: 13, Y: 233</span>
+        </div>
+        <div class="settlement" style="left: 1152px; bottom: 908px;">
+            <span class="tooltip">Campus_Alanni<br>X: 288, Y: 227</span>
+        </div>
+        <div class="settlement" style="left: 364px; bottom: 904px;">
+            <span class="tooltip">Burgaz_Sueones<br>X: 91, Y: 226</span>
+        </div>
+        <div class="settlement" style="left: 648px; bottom: 904px;">
+            <span class="tooltip">Vicus_Fenni<br>X: 162, Y: 226</span>
+        </div>
+        <div class="settlement" style="left: 764px; bottom: 888px;">
+            <span class="tooltip">Vicus_Tissagetae<br>X: 191, Y: 222</span>
+        </div>
+        <div class="settlement" style="left: 968px; bottom: 876px;">
+            <span class="tooltip">Campus_Iirkai<br>X: 242, Y: 219</span>
+        </div>
+        <div class="settlement" style="left: 1268px; bottom: 872px;">
+            <span class="tooltip">Campus_Sakae<br>X: 317, Y: 218</span>
+        </div>
+        <div class="settlement" style="left: 200px; bottom: 864px;">
+            <span class="tooltip">Atauna<br>X: 50, Y: 216</span>
+        </div>
+        <div class="settlement" style="left: 456px; bottom: 844px;">
+            <span class="tooltip">Valhagarum<br>X: 114, Y: 211</span>
+        </div>
+        <div class="settlement" style="left: 408px; bottom: 824px;">
+            <span class="tooltip">Burgaz_Gothii<br>X: 102, Y: 206</span>
+        </div>
+        <div class="settlement" style="left: 636px; bottom: 824px;">
+            <span class="tooltip">Vicus_Careotae<br>X: 159, Y: 206</span>
+        </div>
+        <div class="settlement" style="left: 1444px; bottom: 820px;">
+            <span class="tooltip">Chighu<br>X: 361, Y: 205</span>
+        </div>
+        <div class="settlement" style="left: 136px; bottom: 816px;">
+            <span class="tooltip">Emain_Macha<br>X: 34, Y: 204</span>
+        </div>
+        <div class="settlement" style="left: 544px; bottom: 808px;">
+            <span class="tooltip">Vicus_Aestii<br>X: 136, Y: 202</span>
+        </div>
+        <div class="settlement" style="left: 348px; bottom: 804px;">
+            <span class="tooltip">Hafnia<br>X: 87, Y: 201</span>
+        </div>
+        <div class="settlement" style="left: 968px; bottom: 800px;">
+            <span class="tooltip">Campus_Aorsi<br>X: 242, Y: 200</span>
+        </div>
+        <div class="settlement" style="left: 808px; bottom: 796px;">
+            <span class="tooltip">Campus_Roxolani<br>X: 202, Y: 199</span>
+        </div>
+        <div class="settlement" style="left: 1108px; bottom: 792px;">
+            <span class="tooltip">Campus_Massagetae<br>X: 277, Y: 198</span>
+        </div>
+        <div class="settlement" style="left: 220px; bottom: 784px;">
+            <span class="tooltip">Isurium<br>X: 55, Y: 196</span>
+        </div>
+        <div class="settlement" style="left: 184px; bottom: 780px;">
+            <span class="tooltip">Deva<br>X: 46, Y: 195</span>
+        </div>
+        <div class="settlement" style="left: 656px; bottom: 776px;">
+            <span class="tooltip">Vicus_Budinai<br>X: 164, Y: 194</span>
+        </div>
+        <div class="settlement" style="left: 92px; bottom: 772px;">
+            <span class="tooltip">Ivernis<br>X: 23, Y: 193</span>
+        </div>
+        <div class="settlement" style="left: 400px; bottom: 768px;">
+            <span class="tooltip">Rugium<br>X: 100, Y: 192</span>
+        </div>
+        <div class="settlement" style="left: 324px; bottom: 756px;">
+            <span class="tooltip">Phabiranum<br>X: 81, Y: 189</span>
+        </div>
+        <div class="settlement" style="left: 524px; bottom: 752px;">
+            <span class="tooltip">Vicus_Venedae<br>X: 131, Y: 188</span>
+        </div>
+        <div class="settlement" style="left: 236px; bottom: 744px;">
+            <span class="tooltip">Camulodunum<br>X: 59, Y: 186</span>
+        </div>
+        <div class="settlement" style="left: 380px; bottom: 744px;">
+            <span class="tooltip">Teutoburgum<br>X: 95, Y: 186</span>
+        </div>
+        <div class="settlement" style="left: 596px; bottom: 740px;">
+            <span class="tooltip">Vicus_Neuri<br>X: 149, Y: 185</span>
+        </div>
+        <div class="settlement" style="left: 336px; bottom: 732px;">
+            <span class="tooltip">Tulisurgium<br>X: 84, Y: 183</span>
+        </div>
+        <div class="settlement" style="left: 164px; bottom: 728px;">
+            <span class="tooltip">Ictis<br>X: 41, Y: 182</span>
+        </div>
+        <div class="settlement" style="left: 740px; bottom: 728px;">
+            <span class="tooltip">Campus_Iazyges<br>X: 185, Y: 182</span>
+        </div>
+        <div class="settlement" style="left: 1496px; bottom: 728px;">
+            <span class="tooltip">Kashgar<br>X: 374, Y: 182</span>
+        </div>
+        <div class="settlement" style="left: 300px; bottom: 720px;">
+            <span class="tooltip">Atuatuca<br>X: 75, Y: 180</span>
+        </div>
+        <div class="settlement" style="left: 1288px; bottom: 712px;">
+            <span class="tooltip">Kangha<br>X: 322, Y: 178</span>
+        </div>
+        <div class="settlement" style="left: 1352px; bottom: 708px;">
+            <span class="tooltip">Gushan<br>X: 338, Y: 177</span>
+        </div>
+        <div class="settlement" style="left: 356px; bottom: 704px;">
+            <span class="tooltip">Mattium<br>X: 89, Y: 176</span>
+        </div>
+        <div class="settlement" style="left: 244px; bottom: 696px;">
+            <span class="tooltip">Samarobriva<br>X: 61, Y: 174</span>
+        </div>
+        <div class="settlement" style="left: 488px; bottom: 696px;">
+            <span class="tooltip">Carrodunum<br>X: 122, Y: 174</span>
+        </div>
+        <div class="settlement" style="left: 888px; bottom: 692px;">
+            <span class="tooltip">Campus_Siracae<br>X: 222, Y: 173</span>
+        </div>
+        <div class="settlement" style="left: 1128px; bottom: 684px;">
+            <span class="tooltip">Khiva<br>X: 282, Y: 171</span>
+        </div>
+        <div class="settlement" style="left: 444px; bottom: 676px;">
+            <span class="tooltip">Eburonum<br>X: 111, Y: 169</span>
+        </div>
+        <div class="settlement" style="left: 1256px; bottom: 676px;">
+            <span class="tooltip">Maracanda<br>X: 314, Y: 169</span>
+        </div>
+        <div class="settlement" style="left: 156px; bottom: 672px;">
+            <span class="tooltip">Darioritum<br>X: 39, Y: 168</span>
+        </div>
+        <div class="settlement" style="left: 592px; bottom: 672px;">
+            <span class="tooltip">Vibantavarium<br>X: 148, Y: 168</span>
+        </div>
+        <div class="settlement" style="left: 764px; bottom: 672px;">
+            <span class="tooltip">Tanais<br>X: 191, Y: 168</span>
+        </div>
+        <div class="settlement" style="left: 1396px; bottom: 668px;">
+            <span class="tooltip">Campus_Amyrgicum<br>X: 349, Y: 167</span>
+        </div>
+        <div class="settlement" style="left: 348px; bottom: 664px;">
+            <span class="tooltip">Sumelocenna<br>X: 87, Y: 166</span>
+        </div>
+        <div class="settlement" style="left: 484px; bottom: 664px;">
+            <span class="tooltip">Leucaristus<br>X: 121, Y: 166</span>
+        </div>
+        <div class="settlement" style="left: 224px; bottom: 660px;">
+            <span class="tooltip">Cenabum<br>X: 56, Y: 165</span>
+        </div>
+        <div class="settlement" style="left: 304px; bottom: 656px;">
+            <span class="tooltip">Vesontio<br>X: 76, Y: 164</span>
+        </div>
+        <div class="settlement" style="left: 264px; bottom: 640px;">
+            <span class="tooltip">Bibracte<br>X: 66, Y: 160</span>
+        </div>
+        <div class="settlement" style="left: 396px; bottom: 640px;">
+            <span class="tooltip">Iuvavum<br>X: 99, Y: 160</span>
+        </div>
+        <div class="settlement" style="left: 660px; bottom: 640px;">
+            <span class="tooltip">Olbia<br>X: 165, Y: 160</span>
+        </div>
+        <div class="settlement" style="left: 344px; bottom: 636px;">
+            <span class="tooltip">Veldideno<br>X: 86, Y: 159</span>
+        </div>
+        <div class="settlement" style="left: 232px; bottom: 632px;">
+            <span class="tooltip">Avaricum<br>X: 58, Y: 158</span>
+        </div>
+        <div class="settlement" style="left: 472px; bottom: 632px;">
+            <span class="tooltip">Aquincum<br>X: 118, Y: 158</span>
+        </div>
+        <div class="settlement" style="left: 736px; bottom: 628px;">
+            <span class="tooltip">Panticapaeum<br>X: 184, Y: 157</span>
+        </div>
+        <div class="settlement" style="left: 1164px; bottom: 628px;">
+            <span class="tooltip">Nisa<br>X: 291, Y: 157</span>
+        </div>
+        <div class="settlement" style="left: 704px; bottom: 624px;">
+            <span class="tooltip">Neapolis_Scythica<br>X: 176, Y: 156</span>
+        </div>
+        <div class="settlement" style="left: 972px; bottom: 624px;">
+            <span class="tooltip">Albana<br>X: 243, Y: 156</span>
+        </div>
+        <div class="settlement" style="left: 188px; bottom: 620px;">
+            <span class="tooltip">Lemonum<br>X: 47, Y: 155</span>
+        </div>
+        <div class="settlement" style="left: 272px; bottom: 612px;">
+            <span class="tooltip">Vienna<br>X: 68, Y: 153</span>
+        </div>
+        <div class="settlement" style="left: 432px; bottom: 608px;">
+            <span class="tooltip">Paetovio<br>X: 108, Y: 152</span>
+        </div>
+        <div class="settlement" style="left: 1224px; bottom: 608px;">
+            <span class="tooltip">Merv<br>X: 306, Y: 152</span>
+        </div>
+        <div class="settlement" style="left: 1484px; bottom: 608px;">
+            <span class="tooltip">Taxila<br>X: 371, Y: 152</span>
+        </div>
+        <div class="settlement" style="left: 548px; bottom: 604px;">
+            <span class="tooltip">Sarmizegetusa<br>X: 137, Y: 151</span>
+        </div>
+        <div class="settlement" style="left: 700px; bottom: 604px;">
+            <span class="tooltip">Chersonesos<br>X: 175, Y: 151</span>
+        </div>
+        <div class="settlement" style="left: 176px; bottom: 600px;">
+            <span class="tooltip">Burdigala<br>X: 44, Y: 150</span>
+        </div>
+        <div class="settlement" style="left: 1168px; bottom: 596px;">
+            <span class="tooltip">Asaak<br>X: 292, Y: 149</span>
+        </div>
+        <div class="settlement" style="left: 228px; bottom: 592px;">
+            <span class="tooltip">Gergovia<br>X: 57, Y: 148</span>
+        </div>
+        <div class="settlement" style="left: 336px; bottom: 592px;">
+            <span class="tooltip">Mediolanium<br>X: 84, Y: 148</span>
+        </div>
+        <div class="settlement" style="left: 1308px; bottom: 592px;">
+            <span class="tooltip">Bactra<br>X: 327, Y: 148</span>
+        </div>
+        <div class="settlement" style="left: 864px; bottom: 588px;">
+            <span class="tooltip">Kotais<br>X: 216, Y: 147</span>
+        </div>
+        <div class="settlement" style="left: 924px; bottom: 588px;">
+            <span class="tooltip">Mtskheta<br>X: 231, Y: 147</span>
+        </div>
+        <div class="settlement" style="left: 376px; bottom: 584px;">
+            <span class="tooltip">Patavium<br>X: 94, Y: 146</span>
+        </div>
+        <div class="settlement" style="left: 420px; bottom: 584px;">
+            <span class="tooltip">Aemona<br>X: 105, Y: 146</span>
+        </div>
+        <div class="settlement" style="left: 1400px; bottom: 584px;">
+            <span class="tooltip">Kophen<br>X: 350, Y: 146</span>
+        </div>
+        <div class="settlement" style="left: 276px; bottom: 580px;">
+            <span class="tooltip">Vapincum<br>X: 69, Y: 145</span>
+        </div>
+        <div class="settlement" style="left: 576px; bottom: 580px;">
+            <span class="tooltip">Buridava<br>X: 144, Y: 145</span>
+        </div>
+        <div class="settlement" style="left: 508px; bottom: 576px;">
+            <span class="tooltip">Singidunum<br>X: 127, Y: 144</span>
+        </div>
+        <div class="settlement" style="left: 628px; bottom: 576px;">
+            <span class="tooltip">Tomi<br>X: 157, Y: 144</span>
+        </div>
+        <div class="settlement" style="left: 44px; bottom: 572px;">
+            <span class="tooltip">Tyde<br>X: 11, Y: 143</span>
+        </div>
+        <div class="settlement" style="left: 908px; bottom: 572px;">
+            <span class="tooltip">Armavir<br>X: 227, Y: 143</span>
+        </div>
+        <div class="settlement" style="left: 216px; bottom: 564px;">
+            <span class="tooltip">Tolosa<br>X: 54, Y: 141</span>
+        </div>
+        <div class="settlement" style="left: 148px; bottom: 560px;">
+            <span class="tooltip">Iruna<br>X: 37, Y: 140</span>
+        </div>
+        <div class="settlement" style="left: 332px; bottom: 560px;">
+            <span class="tooltip">Segesta<br>X: 83, Y: 140</span>
+        </div>
+        <div class="settlement" style="left: 540px; bottom: 560px;">
+            <span class="tooltip">Naissus<br>X: 135, Y: 140</span>
+        </div>
+        <div class="settlement" style="left: 108px; bottom: 556px;">
+            <span class="tooltip">Pallantia<br>X: 27, Y: 139</span>
+        </div>
+        <div class="settlement" style="left: 740px; bottom: 556px;">
+            <span class="tooltip">Sinope<br>X: 185, Y: 139</span>
+        </div>
+        <div class="settlement" style="left: 384px; bottom: 552px;">
+            <span class="tooltip">Ariminum<br>X: 96, Y: 138</span>
+        </div>
+        <div class="settlement" style="left: 964px; bottom: 552px;">
+            <span class="tooltip">Phraaspa<br>X: 241, Y: 138</span>
+        </div>
+        <div class="settlement" style="left: 1100px; bottom: 548px;">
+            <span class="tooltip">Zadracarta<br>X: 275, Y: 137</span>
+        </div>
+        <div class="settlement" style="left: 276px; bottom: 544px;">
+            <span class="tooltip">Massilia<br>X: 69, Y: 136</span>
+        </div>
+        <div class="settlement" style="left: 364px; bottom: 544px;">
+            <span class="tooltip">Arretium<br>X: 91, Y: 136</span>
+        </div>
+        <div class="settlement" style="left: 440px; bottom: 540px;">
+            <span class="tooltip">Apollonia<br>X: 110, Y: 135</span>
+        </div>
+        <div class="settlement" style="left: 1136px; bottom: 540px;">
+            <span class="tooltip">Hecatompylos<br>X: 284, Y: 135</span>
+        </div>
+        <div class="settlement" style="left: 44px; bottom: 536px;">
+            <span class="tooltip">Vissalegobor<br>X: 11, Y: 134</span>
+        </div>
+        <div class="settlement" style="left: 140px; bottom: 536px;">
+            <span class="tooltip">Numantia<br>X: 35, Y: 134</span>
+        </div>
+        <div class="settlement" style="left: 544px; bottom: 532px;">
+            <span class="tooltip">Sardica<br>X: 136, Y: 133</span>
+        </div>
+        <div class="settlement" style="left: 592px; bottom: 532px;">
+            <span class="tooltip">Seutopolis<br>X: 148, Y: 133</span>
+        </div>
+        <div class="settlement" style="left: 764px; bottom: 532px;">
+            <span class="tooltip">Amasia<br>X: 191, Y: 133</span>
+        </div>
+        <div class="settlement" style="left: 820px; bottom: 532px;">
+            <span class="tooltip">Satala<br>X: 205, Y: 133</span>
+        </div>
+        <div class="settlement" style="left: 184px; bottom: 528px;">
+            <span class="tooltip">Osca<br>X: 46, Y: 132</span>
+        </div>
+        <div class="settlement" style="left: 228px; bottom: 528px;">
+            <span class="tooltip">Emporion<br>X: 57, Y: 132</span>
+        </div>
+        <div class="settlement" style="left: 328px; bottom: 520px;">
+            <span class="tooltip">Aleria<br>X: 82, Y: 130</span>
+        </div>
+        <div class="settlement" style="left: 644px; bottom: 516px;">
+            <span class="tooltip">Byzantium<br>X: 161, Y: 129</span>
+        </div>
+        <div class="settlement" style="left: 1272px; bottom: 516px;">
+            <span class="tooltip">Phra<br>X: 318, Y: 129</span>
+        </div>
+        <div class="settlement" style="left: 660px; bottom: 512px;">
+            <span class="tooltip">Nicomedia<br>X: 165, Y: 128</span>
+        </div>
+        <div class="settlement" style="left: 380px; bottom: 508px;">
+            <span class="tooltip">Rome<br>X: 95, Y: 127</span>
+        </div>
+        <div class="settlement" style="left: 1108px; bottom: 508px;">
+            <span class="tooltip">Apamea<br>X: 277, Y: 127</span>
+        </div>
+        <div class="settlement" style="left: 876px; bottom: 504px;">
+            <span class="tooltip">Amida<br>X: 219, Y: 126</span>
+        </div>
+        <div class="settlement" style="left: 432px; bottom: 500px;">
+            <span class="tooltip">Cannae<br>X: 108, Y: 125</span>
+        </div>
+        <div class="settlement" style="left: 1000px; bottom: 500px;">
+            <span class="tooltip">Ecbatana<br>X: 250, Y: 125</span>
+        </div>
+        <div class="settlement" style="left: 408px; bottom: 496px;">
+            <span class="tooltip">Capua<br>X: 102, Y: 124</span>
+        </div>
+        <div class="settlement" style="left: 544px; bottom: 496px;">
+            <span class="tooltip">Pella<br>X: 136, Y: 124</span>
+        </div>
+        <div class="settlement" style="left: 768px; bottom: 496px;">
+            <span class="tooltip">Mazaka<br>X: 192, Y: 124</span>
+        </div>
+        <div class="settlement" style="left: 924px; bottom: 496px;">
+            <span class="tooltip">Arbela<br>X: 231, Y: 124</span>
+        </div>
+        <div class="settlement" style="left: 116px; bottom: 492px;">
+            <span class="tooltip">Baikor<br>X: 29, Y: 123</span>
+        </div>
+        <div class="settlement" style="left: 708px; bottom: 492px;">
+            <span class="tooltip">Ancyra<br>X: 177, Y: 123</span>
+        </div>
+        <div class="settlement" style="left: 16px; bottom: 484px;">
+            <span class="tooltip">Ebora<br>X: 4, Y: 121</span>
+        </div>
+        <div class="settlement" style="left: 160px; bottom: 484px;">
+            <span class="tooltip">Saguntum<br>X: 40, Y: 121</span>
+        </div>
+        <div class="settlement" style="left: 1480px; bottom: 484px;">
+            <span class="tooltip">Opiana<br>X: 370, Y: 121</span>
+        </div>
+        <div class="settlement" style="left: 72px; bottom: 476px;">
+            <span class="tooltip">Arsa<br>X: 18, Y: 119</span>
+        </div>
+        <div class="settlement" style="left: 216px; bottom: 476px;">
+            <span class="tooltip">Bocchoris<br>X: 54, Y: 119</span>
+        </div>
+        <div class="settlement" style="left: 456px; bottom: 476px;">
+            <span class="tooltip">Tarentum<br>X: 114, Y: 119</span>
+        </div>
+        <div class="settlement" style="left: 500px; bottom: 476px;">
+            <span class="tooltip">Ambracia<br>X: 125, Y: 119</span>
+        </div>
+        <div class="settlement" style="left: 672px; bottom: 472px;">
+            <span class="tooltip">Ipsus<br>X: 168, Y: 118</span>
+        </div>
+        <div class="settlement" style="left: 468px; bottom: 468px;">
+            <span class="tooltip">Kallipolis_Settlement<br>X: 117, Y: 117</span>
+        </div>
+        <div class="settlement" style="left: 616px; bottom: 468px;">
+            <span class="tooltip">Pergamum<br>X: 154, Y: 117</span>
+        </div>
+        <div class="settlement" style="left: 1356px; bottom: 468px;">
+            <span class="tooltip">Alexandropolis<br>X: 339, Y: 117</span>
+        </div>
+        <div class="settlement" style="left: 864px; bottom: 464px;">
+            <span class="tooltip">Hatra<br>X: 216, Y: 116</span>
+        </div>
+        <div class="settlement" style="left: 436px; bottom: 460px;">
+            <span class="tooltip">Cosentia<br>X: 109, Y: 115</span>
+        </div>
+        <div class="settlement" style="left: 544px; bottom: 460px;">
+            <span class="tooltip">Larissa<br>X: 136, Y: 115</span>
+        </div>
+        <div class="settlement" style="left: 1260px; bottom: 460px;">
+            <span class="tooltip">Neh<br>X: 315, Y: 115</span>
+        </div>
+        <div class="settlement" style="left: 772px; bottom: 456px;">
+            <span class="tooltip">Tarsus<br>X: 193, Y: 114</span>
+        </div>
+        <div class="settlement" style="left: 1028px; bottom: 456px;">
+            <span class="tooltip">Susa<br>X: 257, Y: 114</span>
+        </div>
+        <div class="settlement" style="left: 316px; bottom: 452px;">
+            <span class="tooltip">Caralis<br>X: 79, Y: 113</span>
+        </div>
+        <div class="settlement" style="left: 456px; bottom: 452px;">
+            <span class="tooltip">Croton<br>X: 114, Y: 113</span>
+        </div>
+        <div class="settlement" style="left: 616px; bottom: 452px;">
+            <span class="tooltip">Mytilene<br>X: 154, Y: 113</span>
+        </div>
+        <div class="settlement" style="left: 648px; bottom: 452px;">
+            <span class="tooltip">Sardis<br>X: 162, Y: 113</span>
+        </div>
+        <div class="settlement" style="left: 48px; bottom: 444px;">
+            <span class="tooltip">Gadir<br>X: 12, Y: 111</span>
+        </div>
+        <div class="settlement" style="left: 140px; bottom: 444px;">
+            <span class="tooltip">Carthago_Nova<br>X: 35, Y: 111</span>
+        </div>
+        <div class="settlement" style="left: 528px; bottom: 444px;">
+            <span class="tooltip">Thermon<br>X: 132, Y: 111</span>
+        </div>
+        <div class="settlement" style="left: 800px; bottom: 444px;">
+            <span class="tooltip">Antioch<br>X: 200, Y: 111</span>
+        </div>
+        <div class="settlement" style="left: 1132px; bottom: 444px;">
+            <span class="tooltip">Gabae<br>X: 283, Y: 111</span>
+        </div>
+        <div class="settlement" style="left: 584px; bottom: 440px;">
+            <span class="tooltip">Chalkis<br>X: 146, Y: 110</span>
+        </div>
+        <div class="settlement" style="left: 964px; bottom: 436px;">
+            <span class="tooltip">Seleucia<br>X: 241, Y: 109</span>
+        </div>
+        <div class="settlement" style="left: 576px; bottom: 432px;">
+            <span class="tooltip">Athens<br>X: 144, Y: 108</span>
+        </div>
+        <div class="settlement" style="left: 424px; bottom: 428px;">
+            <span class="tooltip">Syracuse<br>X: 106, Y: 107</span>
+        </div>
+        <div class="settlement" style="left: 532px; bottom: 428px;">
+            <span class="tooltip">Achaea<br>X: 133, Y: 107</span>
+        </div>
+        <div class="settlement" style="left: 720px; bottom: 428px;">
+            <span class="tooltip">Side<br>X: 180, Y: 107</span>
+        </div>
+        <div class="settlement" style="left: 552px; bottom: 424px;">
+            <span class="tooltip">Corinth<br>X: 138, Y: 106</span>
+        </div>
+        <div class="settlement" style="left: 44px; bottom: 420px;">
+            <span class="tooltip">Tingi<br>X: 11, Y: 105</span>
+        </div>
+        <div class="settlement" style="left: 632px; bottom: 420px;">
+            <span class="tooltip">Halicarnasus<br>X: 158, Y: 105</span>
+        </div>
+        <div class="settlement" style="left: 376px; bottom: 416px;">
+            <span class="tooltip">Lilybaeum<br>X: 94, Y: 104</span>
+        </div>
+        <div class="settlement" style="left: 208px; bottom: 412px;">
+            <span class="tooltip">Icosium<br>X: 52, Y: 103</span>
+        </div>
+        <div class="settlement" style="left: 556px; bottom: 408px;">
+            <span class="tooltip">Sparta<br>X: 139, Y: 102</span>
+        </div>
+        <div class="settlement" style="left: 96px; bottom: 404px;">
+            <span class="tooltip">Rusadir<br>X: 24, Y: 101</span>
+        </div>
+        <div class="settlement" style="left: 292px; bottom: 404px;">
+            <span class="tooltip">Hippo_Regius<br>X: 73, Y: 101</span>
+        </div>
+        <div class="settlement" style="left: 328px; bottom: 404px;">
+            <span class="tooltip">Carthage<br>X: 82, Y: 101</span>
+        </div>
+        <div class="settlement" style="left: 540px; bottom: 404px;">
+            <span class="tooltip">Elis<br>X: 135, Y: 101</span>
+        </div>
+        <div class="settlement" style="left: 644px; bottom: 404px;">
+            <span class="tooltip">Rhodes<br>X: 161, Y: 101</span>
+        </div>
+        <div class="settlement" style="left: 756px; bottom: 404px;">
+            <span class="tooltip">Salamis<br>X: 189, Y: 101</span>
+        </div>
+        <div class="settlement" style="left: 424px; bottom: 400px;">
+            <span class="tooltip">Messana<br>X: 106, Y: 100</span>
+        </div>
+        <div class="settlement" style="left: 876px; bottom: 400px;">
+            <span class="tooltip">Palmyra<br>X: 219, Y: 100</span>
+        </div>
+        <div class="settlement" style="left: 820px; bottom: 396px;">
+            <span class="tooltip">Damascus<br>X: 205, Y: 99</span>
+        </div>
+        <div class="settlement" style="left: 1168px; bottom: 396px;">
+            <span class="tooltip">Istakhr<br>X: 292, Y: 99</span>
+        </div>
+        <div class="settlement" style="left: 40px; bottom: 392px;">
+            <span class="tooltip">Volubilis<br>X: 10, Y: 98</span>
+        </div>
+        <div class="settlement" style="left: 796px; bottom: 392px;">
+            <span class="tooltip">Sidon<br>X: 199, Y: 98</span>
+        </div>
+        <div class="settlement" style="left: 1060px; bottom: 392px;">
+            <span class="tooltip">Charax<br>X: 265, Y: 98</span>
+        </div>
+        <div class="settlement" style="left: 124px; bottom: 388px;">
+            <span class="tooltip">Siga<br>X: 31, Y: 97</span>
+        </div>
+        <div class="settlement" style="left: 228px; bottom: 380px;">
+            <span class="tooltip">Cirta<br>X: 57, Y: 95</span>
+        </div>
+        <div class="settlement" style="left: 584px; bottom: 376px;">
+            <span class="tooltip">Kydonia<br>X: 146, Y: 94</span>
+        </div>
+        <div class="settlement" style="left: 192px; bottom: 368px;">
+            <span class="tooltip">Masaesylia<br>X: 48, Y: 92</span>
+        </div>
+        <div class="settlement" style="left: 340px; bottom: 368px;">
+            <span class="tooltip">Hadrumetum<br>X: 85, Y: 92</span>
+        </div>
+        <div class="settlement" style="left: 248px; bottom: 360px;">
+            <span class="tooltip">Massylia<br>X: 62, Y: 90</span>
+        </div>
+        <div class="settlement" style="left: 1304px; bottom: 360px;">
+            <span class="tooltip">Pura<br>X: 326, Y: 90</span>
+        </div>
+        <div class="settlement" style="left: 1460px; bottom: 360px;">
+            <span class="tooltip">Patala<br>X: 365, Y: 90</span>
+        </div>
+        <div class="settlement" style="left: 1232px; bottom: 356px;">
+            <span class="tooltip">Harmozia<br>X: 308, Y: 89</span>
+        </div>
+        <div class="settlement" style="left: 808px; bottom: 352px;">
+            <span class="tooltip">Jerusalem<br>X: 202, Y: 88</span>
+        </div>
+        <div class="settlement" style="left: 864px; bottom: 320px;">
+            <span class="tooltip">Bostra<br>X: 216, Y: 80</span>
+        </div>
+        <div class="settlement" style="left: 556px; bottom: 316px;">
+            <span class="tooltip">Cyrene<br>X: 139, Y: 79</span>
+        </div>
+        <div class="settlement" style="left: 324px; bottom: 304px;">
+            <span class="tooltip">Talalati<br>X: 81, Y: 76</span>
+        </div>
+        <div class="settlement" style="left: 404px; bottom: 304px;">
+            <span class="tooltip">Lepcis_Magna<br>X: 101, Y: 76</span>
+        </div>
+        <div class="settlement" style="left: 712px; bottom: 304px;">
+            <span class="tooltip">Alexandria<br>X: 178, Y: 76</span>
+        </div>
+        <div class="settlement" style="left: 652px; bottom: 296px;">
+            <span class="tooltip">Paraetonium<br>X: 163, Y: 74</span>
+        </div>
+        <div class="settlement" style="left: 1212px; bottom: 296px;">
+            <span class="tooltip">Omana<br>X: 303, Y: 74</span>
+        </div>
+        <div class="settlement" style="left: 1080px; bottom: 292px;">
+            <span class="tooltip">Gerra<br>X: 270, Y: 73</span>
+        </div>
+        <div class="settlement" style="left: 184px; bottom: 284px;">
+            <span class="tooltip">Dimmidi<br>X: 46, Y: 71</span>
+        </div>
+        <div class="settlement" style="left: 412px; bottom: 284px;">
+            <span class="tooltip">Garbia<br>X: 103, Y: 71</span>
+        </div>
+        <div class="settlement" style="left: 824px; bottom: 280px;">
+            <span class="tooltip">Petra<br>X: 206, Y: 70</span>
+        </div>
+        <div class="settlement" style="left: 732px; bottom: 276px;">
+            <span class="tooltip">Memphis<br>X: 183, Y: 69</span>
+        </div>
+        <div class="settlement" style="left: 300px; bottom: 268px;">
+            <span class="tooltip">Cydaus<br>X: 75, Y: 67</span>
+        </div>
+        <div class="settlement" style="left: 464px; bottom: 252px;">
+            <span class="tooltip">Macomades<br>X: 116, Y: 63</span>
+        </div>
+        <div class="settlement" style="left: 1032px; bottom: 240px;">
+            <span class="tooltip">Gorda<br>X: 258, Y: 60</span>
+        </div>
+        <div class="settlement" style="left: 620px; bottom: 232px;">
+            <span class="tooltip">Siwa<br>X: 155, Y: 58</span>
+        </div>
+        <div class="settlement" style="left: 760px; bottom: 208px;">
+            <span class="tooltip">Thebes<br>X: 190, Y: 52</span>
+        </div>
+        <div class="settlement" style="left: 168px; bottom: 204px;">
+            <span class="tooltip">Tuat<br>X: 42, Y: 51</span>
+        </div>
+        <div class="settlement" style="left: 532px; bottom: 204px;">
+            <span class="tooltip">Augila<br>X: 133, Y: 51</span>
+        </div>
+        <div class="settlement" style="left: 372px; bottom: 196px;">
+            <span class="tooltip">Garama<br>X: 93, Y: 49</span>
+        </div>
+        <div class="settlement" style="left: 1236px; bottom: 196px;">
+            <span class="tooltip">Ubar<br>X: 309, Y: 49</span>
+        </div>
+        <div class="settlement" style="left: 308px; bottom: 172px;">
+            <span class="tooltip">Rapsa<br>X: 77, Y: 43</span>
+        </div>
+        <div class="settlement" style="left: 692px; bottom: 172px;">
+            <span class="tooltip">Hibis<br>X: 173, Y: 43</span>
+        </div>
+        <div class="settlement" style="left: 728px; bottom: 148px;">
+            <span class="tooltip">Pselchis<br>X: 182, Y: 37</span>
+        </div>
+        <div class="settlement" style="left: 976px; bottom: 140px;">
+            <span class="tooltip">Carna<br>X: 244, Y: 35</span>
+        </div>
+        <div class="settlement" style="left: 844px; bottom: 128px;">
+            <span class="tooltip">Campus_Blemmye<br>X: 211, Y: 32</span>
+        </div>
+        <div class="settlement" style="left: 1152px; bottom: 120px;">
+            <span class="tooltip">Sabata<br>X: 288, Y: 30</span>
+        </div>
+        <div class="settlement" style="left: 276px; bottom: 112px;">
+            <span class="tooltip">Abalassa<br>X: 69, Y: 28</span>
+        </div>
+        <div class="settlement" style="left: 1036px; bottom: 84px;">
+            <span class="tooltip">Mariaba<br>X: 259, Y: 21</span>
+        </div>
+        <div class="settlement" style="left: 604px; bottom: 76px;">
+            <span class="tooltip">Campus_Noba<br>X: 151, Y: 19</span>
+        </div>
+        <div class="settlement" style="left: 424px; bottom: 68px;">
+            <span class="tooltip">Campus_Tibu<br>X: 106, Y: 17</span>
+        </div>
+        <div class="settlement" style="left: 800px; bottom: 68px;">
+            <span class="tooltip">Meroe<br>X: 200, Y: 17</span>
+        </div>
+        <div class="settlement" style="left: 1096px; bottom: 52px;">
+            <span class="tooltip">Tamna<br>X: 274, Y: 13</span>
+        </div>
+        <div class="settlement" style="left: 884px; bottom: 24px;">
+            <span class="tooltip">Axum<br>X: 221, Y: 6</span>
+        </div>
+        <div class="settlement" style="left: 1180px; bottom: 4px;">
+            <span class="tooltip">Opone<br>X: 295, Y: 1</span>
+        </div>
+        <div class="settlement" style="left: 1520px; bottom: 4px;">
+            <span class="tooltip">Old_Ones_Settlement<br>X: 380, Y: 1</span>
+        </div>
+        <svg style="position: absolute; top: 0; left: 0; width: 1536px; height: 936px; pointer-events: none;">
+            <path d="M 1096.0514754538922 150.19418026643524 Q 1094.1034009289717 138.353360799635, 1098.5549405098077 127.20958247447747 L 1138.518699246956 27.166156976455447 Q 1142.970238827792 16.022378651297917, 1154.4913944256061 19.378414063947073 L 1444.6707729425068 103.90572228882726 Q 1456.191928540321 107.26175770147643, 1461.967595125163 117.78039238002387 L 1505.1922683123335 196.50109754481136 Q 1510.9679348971754 207.0197322233588, 1509.67161149345 218.9495078135765 L 1498.3070717603644 323.5348360674787 Q 1497.010748356639 335.46461165769637, 1485.5916473339312 339.152989598363 L 1420.6625091128024 360.1251484964298 Q 1409.2434080900946 363.8135264370964, 1397.2609698416427 363.1645475298604 L 1168.937525437121 350.7983582473779 Q 1156.955087188669 350.1493793401419, 1151.9588139323198 339.2389598455537 L 1118.2410182105298 265.6090207124077 Q 1113.2447449541805 254.69860121781952, 1111.29667042926 242.85778175101927 Z" style="fill:hsla(293, 80%, 50%, 0.2);stroke:hsla(293, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="1297.5" y="221.0" fill="hsla(293, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">parthia</text>
+            <path d="M 294.5868155743877 231.72483674340072 Q 286.6096935072548 222.76015473420145, 290.7440348822936 211.49484420165763 L 357.9434367785692 28.38898493872687 Q 362.07777815360794 17.123674406183056, 372.3090114181811 23.39438934834808 L 455.76116147358425 74.54214747055002 Q 465.99239473815743 80.81286241271505, 465.1646887710915 92.78428266396692 L 453.5892790478306 260.20375273110943 Q 452.76157308076466 272.1751729823613, 440.85765137999425 273.6906425933822 L 354.9176859399293 284.6315248732259 Q 343.0137642391589 286.1469944842468, 335.036642172026 277.1823124750475 Z" style="fill:hsla(32, 80%, 50%, 0.2);stroke:hsla(32, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="382.4" y="174.4" fill="hsla(32, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">germania</text>
+            <path d="M 486.37109359928166 283.0051663487516 Q 474.38173353853426 283.51038445388525, 475.1463516376804 271.53476926457415 L 475.77709751766315 261.6558899268342 Q 476.5417156168093 249.68027473752315, 481.4880396032574 238.74711970244346 L 532.817279609535 125.2910379012927 Q 537.7636035959831 114.357882866213, 547.0901687057046 106.80704296232642 L 646.1937597989837 26.57221465821792 Q 655.5203249087052 19.021374754331333, 654.3270095815072 30.961893944461817 L 648.4161302295477 90.1071732549556 Q 647.2228149023497 102.04769244508608, 643.8927145808635 113.57637111390315 L 599.6206332173127 266.8446065322019 Q 596.2905328958266 278.373285201019, 584.3011728350791 278.87850330615265 Z" style="fill:hsla(267, 80%, 50%, 0.2);stroke:hsla(267, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="565.3333333333334" y="174.66666666666666" fill="hsla(267, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">slavs</text>
+            <path d="M 641.7563006885565 169.70065623912802 Q 641.17510260452 157.71473913666514, 649.4732435299703 149.04635652043467 L 751.7603094269897 42.19550500409612 Q 760.05845035244 33.527122387865646, 772.0201413277836 34.485218943742865 L 968.1514478613699 50.19476449853683 Q 980.1131388367135 51.152861054414046, 980.4609790575407 63.147818627526796 L 982.109865953672 120.00820215339084 Q 982.4577061744993 132.00315972650358, 975.700817571239 141.92003707792475 L 907.0114065522317 242.73337061255864 Q 900.2545179489714 252.65024796397984, 889.270910195564 257.4835036699497 L 702.6192873955308 339.618175735869 Q 691.6356796421235 344.45143144183885, 682.7212348264312 336.4182083260542 L 657.2524605161415 313.4671047239579 Q 648.3380157004492 305.43388160817324, 647.7568176164127 293.44796450571033 Z" style="fill:hsla(308, 80%, 50%, 0.2);stroke:hsla(308, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="800.5714285714286" y="182.28571428571428" fill="hsla(308, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">scythia</text>
+            <path d="M 87.26756205351846 173.13389248674866 Q 77.22182367770489 166.5701176212687, 84.9583239114999 157.39697398713272 L 117.93959328741998 118.29118815649775 Q 125.676093521215 109.11804452236176, 135.81279148576613 102.69563419792242 L 195.8391116399447 64.66415100246059 Q 205.97580960449582 58.241740678021245, 209.47005194737102 69.72173503556594 L 245.48378496665015 188.0413623786575 Q 248.97802730952534 199.5213567362022, 237.4071327136555 202.70167091113368 L 175.14852692434366 219.81373816424787 Q 163.5776323284738 222.99405233917935, 153.53189395266025 216.4302774736994 Z" style="fill:hsla(338, 80%, 50%, 0.2);stroke:hsla(338, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="165.6" y="151.2" fill="hsla(338, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">britain</text>
+            <path d="M 145.41342994329347 268.6727104726158 Q 142.74806846897434 256.97246055172883, 154.19111995510144 253.3590725728586 L 232.5569485138729 228.61338797887024 Q 244.0 225.0, 254.37727085869406 231.02596461367796 L 323.563031767155 271.2013587690192 Q 333.94030262584903 277.22732338269714, 345.64732100059126 279.86279692144643 L 399.22363630574904 291.9238492552384 Q 410.9306546804913 294.5593227939877, 400.5664377090115 300.60771155200337 L 295.0144649354596 362.2061291909557 Q 284.65024796397984 368.2545179489714, 272.9613577373457 370.9692638431016 L 221.45950498278947 382.9305741638153 Q 209.7706147561553 385.6453200579455, 200.97691330660908 377.4801002313733 L 170.7374697270565 349.4018551741664 Q 161.94376827751026 341.2366353475942, 159.27840680319113 329.5363854267072 Z" style="fill:hsla(249, 80%, 50%, 0.2);stroke:hsla(249, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="244.0" y="310.6666666666667" fill="hsla(249, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">gaul</text>
+            <path d="M 410.4611080948309 364.7340206254198 Q 405.1315814897605 353.9824558013653, 409.6885545972647 342.8813749486968 L 413.7957411680994 332.87600315382105 Q 418.35271427560366 321.77492230115257, 428.6314328010643 315.5823505030745 L 462.4462397458892 295.21010085684804 Q 472.72495827134986 289.01752905877, 483.6712992443828 293.9346033211846 L 551.8391937741433 324.55548390046124 Q 562.7855347471761 329.4725581628759, 553.7804648829095 337.4040597066995 L 530.9989168149053 357.4696323669492 Q 521.9938469506387 365.40113391077284, 511.1982538425484 370.64090198241047 L 443.15321300807375 403.6673627639459 Q 432.35761989998343 408.90713083558353, 427.02809329491305 398.155566011529 Z" style="fill:hsla(217, 80%, 50%, 0.2);stroke:hsla(217, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="470.0" y="345.3333333333333" fill="hsla(217, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">dacia_illyria</text>
+            <path d="M 877.1263830536282 445.12395516010173 Q 865.3933982822018 442.6066017177982, 869.3692509134198 431.2843848034816 L 892.3111152271365 365.9517912010002 Q 896.2869678583545 354.62957428668363, 905.510888116615 346.95368378008754 L 912.9155587229014 340.79172235589107 Q 922.1394789811619 333.115831849295, 932.5148820678411 327.0866519059753 L 969.77336608568 305.4356275860374 Q 980.1487691723592 299.40644764271775, 979.976193937509 311.40520665306195 L 979.0808312549544 373.6577138807785 Q 978.9082560201043 385.6564728911227, 971.3743582943846 394.9967290470531 L 930.5361125678631 445.62652121191877 Q 923.0022148421434 454.96677736784915, 911.2692300707171 452.4494239255456 Z" style="fill:hsla(14, 80%, 50%, 0.2);stroke:hsla(14, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="928.0" y="380.0" fill="hsla(14, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">armenia</text>
+            <path d="M 312.80811102095333 496.9898608437617 Q 302.58359213500125 490.7082039324994, 304.6038750947242 478.8794906989032 L 327.96743452998146 342.0863532100633 Q 329.9877174897044 330.25763997646715, 341.85393356175933 332.0445132599723 L 363.1225760580602 335.24725024219896 Q 374.98879213011514 337.0341235257041, 382.508505353695 346.3858032162794 L 475.18009657015097 461.6342191737763 Q 482.6998097937308 470.98589886435155, 476.05942694456417 480.9811635240038 L 437.179309655072 539.5044551977008 Q 430.53892680590536 549.499719857353, 418.925824352376 546.4771627604844 L 386.1774163538654 537.9536925333729 Q 374.5643139003361 534.9311354365042, 364.33979501438404 528.6494785252419 Z" style="fill:hsla(219, 80%, 50%, 0.2);stroke:hsla(219, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="382.6666666666667" y="450.6666666666667" fill="hsla(219, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">italy</text>
+            <path d="M 732.5114205299698 388.33771018870596 Q 725.0367985834938 378.949950777789, 736.6784089300942 376.03912468577903 L 865.5717835024267 343.81109208357753 Q 877.213393849027 340.90026599156755, 870.822865138503 351.05709338992216 L 837.7096115429766 403.6858533255172 Q 831.3190828324525 413.8426807238718, 819.3230760732764 413.5331297041636 L 763.1680392858658 412.08407676110835 Q 751.1720325266897 411.77452574140017, 743.6974105802137 402.3867663304832 Z" style="fill:hsla(221, 80%, 50%, 0.2);stroke:hsla(221, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="797.0" y="384.0" fill="hsla(221, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">pontus</text>
+            <path d="M 527.2028054495871 386.1563768696753 Q 525.0917439798957 374.3435271088773, 535.1301956179841 367.7686135193493 L 565.9615483619116 347.574913589528 Q 576.0 341.0, 587.7525325844917 343.4244541345344 L 630.2476515085541 352.19085967583254 Q 642.0001840930458 354.61531381036696, 635.2952973538452 364.5674238285737 L 607.0253896825791 406.52864439686095 Q 600.3205029433784 416.4807544150677, 588.3360465378063 415.8701770956874 L 543.9844564055721 413.6105773193803 Q 532.0 413.0, 529.8889385303086 401.187150239202 Z" style="fill:hsla(165, 80%, 50%, 0.2);stroke:hsla(165, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="576.0" y="380.0" fill="hsla(165, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">thracia</text>
+            <path d="M 14.909264576019638 462.4732816095562 Q 3.204495042219534 459.8278383271128, 6.538514610581698 448.30029246870134 L 30.871886100595887 364.16639643440277 Q 34.20590566895805 352.63885057599134, 46.10876178482181 354.1626669314111 L 149.309509839371 367.3745369436416 Q 161.21236595523476 368.89835329906134, 158.5456753326119 380.5983003554892 L 157.4145216637702 385.56117003593045 Q 154.74783104114732 397.26111709235835, 145.8113594409914 405.26982955689385 L 77.40920185563999 466.5706691461304 Q 68.47273025548407 474.5793816106659, 56.76796072168396 471.9339383282225 Z" style="fill:hsla(174, 80%, 50%, 0.2);stroke:hsla(174, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="84.0" y="410.4" fill="hsla(174, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">iberia</text>
+            <path d="M 959.7084094923209 505.6518074221933 Q 949.0018024513403 500.23253019455285, 954.6484875503713 489.6440955891741 L 980.096885047288 441.9242939742362 Q 985.743570146319 431.3358593688575, 996.3677532783356 425.7567256746918 L 1080.119472031768 381.77574094999824 Q 1090.7436551637845 376.19660725583253, 1102.5496263765815 378.34580332008727 L 1483.0255345252826 447.60883213812855 Q 1494.8315057380796 449.7580282023833, 1492.9749751423865 461.61354565828776 L 1476.266888254799 568.3088062751053 Q 1474.4103576591058 580.1643237310097, 1462.4284261325224 580.8225918316078 L 1251.3273426242692 592.4201467806477 Q 1239.3454110976859 593.0784148812457, 1227.641392937969 590.429649335371 L 1057.6775910902363 551.9647173575958 Q 1045.9735729305194 549.315951811721, 1035.2669658895386 543.8966745840805 Z" style="fill:hsla(15, 80%, 50%, 0.2);stroke:hsla(15, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="1185.142857142857" y="496.57142857142856" fill="hsla(15, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">persia</text>
+            <text x="276.0" y="392.0" fill="hsla(226, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">massilia</text>
+            <path d="M 45.95786752891867 498.4194030046627 Q 34.00205793724403 497.39051185025386, 43.228152269050874 489.71723462467406 L 91.98482730367621 449.16665377396674 Q 101.21092163548305 441.49337654838695, 111.92673938204481 436.09233498008996 L 181.6495258762472 400.9502975715581 Q 192.36534362280895 395.5492560032611, 204.30581813439238 396.74301830716684 L 228.99463587850042 399.21131049457716 Q 240.93511039008385 400.4050727984829, 239.00015438397705 412.2480430869887 L 232.76053147086606 450.43788747530334 Q 230.82557546475925 462.28085776380914, 219.90661797395407 467.2584442586869 L 145.70185514642733 501.0859067812712 Q 134.78289765562215 506.06349327614896, 122.82708806394751 505.03460212174014 Z" style="fill:hsla(222, 80%, 50%, 0.2);stroke:hsla(222, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="155.33333333333334" y="450.6666666666667" fill="hsla(222, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">western_iberia</text>
+            <path d="M 491.41723655686343 465.1396621026444 Q 486.08974351155314 454.3870894871179, 496.6376987486908 448.6651457338694 L 525.4421498920426 433.03961020778394 Q 535.9901051291803 427.3176664545354, 547.8519287794139 425.5018636869533 L 642.538881927993 411.00722638236624 Q 654.4007055782266 409.1914236147841, 647.0370551906431 418.6664778610374 L 610.3133175998544 465.92013433345994 Q 602.9496672122708 475.3951885797132, 607.8458872116222 486.3508733925376 L 613.4371611580733 498.8617971393439 Q 618.3333811574247 509.8174819521683, 627.8006701712721 517.1911132643701 L 647.3505401082224 532.4175981541543 Q 656.8178291220698 539.7912294663562, 646.058240508113 545.1045384973097 L 596.4789502337337 569.5878250071135 Q 585.7193616197769 574.901134038067, 575.287127883042 568.9708305667318 L 540.5805225646719 549.2415274096297 Q 530.148288827937 543.3112239382946, 524.8207957826266 532.5586513227681 Z" style="fill:hsla(68, 80%, 50%, 0.2);stroke:hsla(68, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="576.0" y="490.6666666666667" fill="hsla(68, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">greece</text>
+            <path d="M 601.0942781904373 475.65212143466806 Q 601.1326058784041 466.0098763774242, 609.3418844837835 457.25729134331795 L 644.7465267999455 419.509499196117 Q 652.9558054053249 410.7569141620108, 664.7713777664424 412.8526836577326 L 769.7345345625671 431.47036678511864 Q 781.5501069236846 433.56613628084045, 782.9354173172569 445.485906207876 L 785.609063199628 468.4910348289426 Q 786.9943735932004 480.4108047559781, 783.3725185254681 491.85117913220995 L 771.3058506309103 529.966232221242 Q 767.683995563178 541.4066065974738, 755.7622675529336 540.0382494621634 L 631.4991898572036 525.7755294207016 Q 619.5774618469593 524.4071722853912, 614.4416956144605 513.5617167760488 L 606.1917167349692 496.1398220012544 Q 601.0559505024704 485.294366491912, 601.0942781904373 475.65212143466806 Z" style="fill:hsla(2, 80%, 50%, 0.2);stroke:hsla(2, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="688.5714285714286" y="477.7142857142857" fill="hsla(2, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">anatolia</text>
+            <path d="M 790.4225170529367 565.5019201798644 Q 785.3933982822018 554.6066017177982, 786.5590681027727 542.6633519980021 L 791.6218410113263 490.7910635897264 Q 792.7875108318972 478.84781386993023, 804.5079977252731 476.27289892333425 L 862.4447283444634 463.5445750076639 Q 874.1652152378393 460.96966006106794, 868.8348792994282 471.72082366245 L 811.1409228386972 588.0881918522352 Q 805.810586900286 598.8393554536173, 800.7814681295511 587.944036991551 Z" style="fill:hsla(178, 80%, 50%, 0.2);stroke:hsla(178, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="817.0" y="523.0" fill="hsla(178, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">middle_east</text>
+            <path d="M 41.028825426606176 515.5737968156626 Q 29.220215558965734 513.4391462602168, 41.219457037167984 513.5740682665416 L 183.77305239780367 515.1769710108373 Q 195.7722938760059 515.3118930171621, 207.7233562223896 516.3945327507989 L 330.66179632922297 527.531453987869 Q 342.6128586756067 528.6140937215058, 349.3469927437917 538.5464367659092 L 410.6140073255718 628.9106914675858 Q 417.3481413937568 638.8430345119892, 406.6005518796496 633.5054957874222 L 253.20035815855633 557.3228807677756 Q 242.45276864444912 551.9853420432086, 230.64415877680867 549.8506914877628 Z" style="fill:hsla(66, 80%, 50%, 0.2);stroke:hsla(66, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="246.0" y="551.0" fill="hsla(66, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">carthage</text>
+            <path d="M 818.2646483171616 660.0642657537392 Q 809.6159861628314 651.745573372105, 814.4683615231336 640.7703989606101 L 860.6930657350051 536.218678787533 Q 865.5454410953073 525.2435043760381, 877.0437783905624 528.6769049417377 L 1213.5429502062846 629.1554712946589 Q 1225.0412875015397 632.5888718603585, 1227.8261015535065 644.2612671028085 L 1248.1675957288385 729.5215234092493 Q 1250.9524097808053 741.1939186516993, 1247.3858886051232 752.651663923061 L 1191.0853765693291 933.5217313578951 Q 1187.518855393647 944.9794766292569, 1176.8152433820476 939.554286318757 L 1043.8218071713588 872.1457609809177 Q 1033.1181951597594 866.7205706704178, 1024.4695330054292 858.4018782887837 Z" style="fill:hsla(145, 80%, 50%, 0.2);stroke:hsla(145, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="1060.6666666666667" y="726.0" fill="hsla(145, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">arabia</text>
+            <path d="M 33.43185559325063 546.6112645488746 Q 27.032969475846386 536.4597003119459, 39.03104636829846 536.6745278772338 L 100.82534776702387 537.7809651369004 Q 112.82342465947595 537.9957927021883, 124.81656696616847 538.4014250621176 L 211.3705666082441 541.3288566091064 Q 223.36370891493664 541.7344889690357, 233.96667957263594 547.3538317448385 L 416.1956873140534 643.9312241805967 Q 426.7986579717527 649.5505669563995, 436.75981935691107 656.2419990795574 L 469.0264856261544 677.917203288469 Q 478.9876470113128 684.6086354116269, 476.26137037333706 696.2948416263583 L 436.2215496744346 867.9258474349507 Q 433.49527303645885 879.6120536496821, 421.88009731069735 876.597473602697 L 288.52565598400963 841.9869220715095 Q 276.9104802582481 838.9723420245244, 267.61539249372294 831.3827871331113 L 164.23910209927288 746.9747589040811 Q 154.94401433474772 739.3852040126679, 148.54512821734346 729.2336397757392 Z" style="fill:hsla(160, 80%, 50%, 0.2);stroke:hsla(160, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="267.0" y="676.0" fill="hsla(160, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">africa</text>
+            <path d="M 522.9629779243805 739.850236026687 Q 517.2449744497449 729.3001442610172, 520.0098245712712 717.6230040372511 L 542.9433924697788 620.7647743281148 Q 545.7082425913052 609.0876341043487, 557.6942972803582 609.6659877946012 L 702.6904969893272 616.6623756261074 Q 714.6765516783803 617.2407293163599, 721.7914376458515 626.9039791666887 L 851.2337297954923 802.7090751246515 Q 858.3486157629635 812.3723249749803, 862.2592822248685 823.7172219698292 L 891.9470287923962 909.841781581009 Q 895.8576952543011 921.1866785758579, 884.0178393579887 919.2327562758278 L 606.1095706846639 873.3697687294444 Q 594.2697147883515 871.4158464294144, 588.5517113137158 860.8657546637446 Z" style="fill:hsla(86, 80%, 50%, 0.2);stroke:hsla(86, 80%, 50%, 0.8);stroke-width:2" />
+            <text x="688.6666666666666" y="760.6666666666666" fill="hsla(86, 80%, 50%, 0.8)" font-size="12px" font-weight="bold" text-anchor="middle" dominant-baseline="central">egypt</text>
+        </svg>
+    </div>
+</div>
+</body>
+</html>
